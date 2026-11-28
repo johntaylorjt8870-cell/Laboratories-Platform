@@ -1,9 +1,27 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { FlaskIllustration, AtomIllustration } from "@/components/Illustrations";
 import { PageHero } from "@/components/Cards";
-import { getLab } from "@/lib/data";
+import { getAllLabParams, getLab } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+/** كل مسارات المخابر تُبنى مسبقاً كصفحات ثابتة. */
+export function generateStaticParams() {
+  return getAllLabParams();
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ grade: string; subject: string; lab: string }>;
+}): Promise<Metadata> {
+  const { grade: g, subject: s, lab: l } = await params;
+  const data = getLab(g, s, l);
+  if (!data) return {};
+  return {
+    title: `${data.lab.title} — ${data.subject.title} ${data.grade.title} | مخبرنا التفاعلي`,
+    description: data.lab.description || "المخبر قيد الإعداد.",
+  };
+}
 
 export default async function LabPage({
   params,
@@ -11,7 +29,7 @@ export default async function LabPage({
   params: Promise<{ grade: string; subject: string; lab: string }>;
 }) {
   const { grade: g, subject: s, lab: l } = await params;
-  const data = await getLab(g, s, l);
+  const data = getLab(g, s, l);
   if (!data) notFound();
   const { grade, subject, lab } = data;
 
