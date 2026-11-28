@@ -1,12 +1,27 @@
 import { notFound } from "next/navigation";
-import {
-  AtomIllustration,
-  FlaskIllustration,
-} from "@/components/Illustrations";
+import type { Metadata } from "next";
+import { AtomIllustration, FlaskIllustration } from "@/components/Illustrations";
 import { LabCard, PageHero } from "@/components/Cards";
-import { getSubjectWithLabs } from "@/lib/data";
+import { getAllSubjectParams, getSubjectWithLabs } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+/** كل مسارات (صف/مادة) تُبنى مسبقاً كصفحات ثابتة. */
+export function generateStaticParams() {
+  return getAllSubjectParams();
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ grade: string; subject: string }>;
+}): Promise<Metadata> {
+  const { grade: gradeSlug, subject: subjectSlug } = await params;
+  const data = getSubjectWithLabs(gradeSlug, subjectSlug);
+  if (!data) return {};
+  return {
+    title: `مخابر ${data.subject.title} — ${data.grade.title} | مخبرنا التفاعلي`,
+    description: data.subject.description,
+  };
+}
 
 export default async function SubjectPage({
   params,
@@ -14,7 +29,7 @@ export default async function SubjectPage({
   params: Promise<{ grade: string; subject: string }>;
 }) {
   const { grade: gradeSlug, subject: subjectSlug } = await params;
-  const data = await getSubjectWithLabs(gradeSlug, subjectSlug);
+  const data = getSubjectWithLabs(gradeSlug, subjectSlug);
   if (!data) notFound();
   const { grade, subject, labs } = data;
   const isPhysics = subject.slug === "physics";

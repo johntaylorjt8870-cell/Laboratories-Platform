@@ -1,10 +1,28 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { CradleIllustration } from "@/components/Illustrations";
 import { PageHero, SubjectCard } from "@/components/Cards";
 import { Num } from "@/components/Tex";
-import { getGradeWithSubjects } from "@/lib/data";
+import { getAllGradeParams, getGradeWithSubjects } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+/** كل مسارات الصفوف تُبنى مسبقاً كصفحات ثابتة. */
+export function generateStaticParams() {
+  return getAllGradeParams();
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ grade: string }>;
+}): Promise<Metadata> {
+  const { grade: gradeSlug } = await params;
+  const grade = getGradeWithSubjects(gradeSlug)?.grade;
+  if (!grade) return {};
+  return {
+    title: `${grade.title} | مخبرنا التفاعلي`,
+    description: `اختر مادة ${grade.title}: الفيزياء أو الكيمياء، وادخل إلى المخابر التفاعلية.`,
+  };
+}
 
 export default async function GradePage({
   params,
@@ -12,7 +30,7 @@ export default async function GradePage({
   params: Promise<{ grade: string }>;
 }) {
   const { grade: gradeSlug } = await params;
-  const data = await getGradeWithSubjects(gradeSlug);
+  const data = getGradeWithSubjects(gradeSlug);
   if (!data) notFound();
   const { grade, subjects } = data;
 

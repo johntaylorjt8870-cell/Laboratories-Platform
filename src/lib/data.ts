@@ -1,125 +1,213 @@
-import { and, asc, eq, sql } from "drizzle-orm";
-import { db } from "@/db";
-import { grades, labs, subjects } from "@/db/schema";
-import { GRADE_SEED, LAB_PLACEHOLDERS, SUBJECT_SEED } from "@/db/seed-data";
+/**
+ * محتوى المنصة — بيانات ثابتة داخل الكود.
+ *
+ * لا قاعدة بيانات، لا طلبات شبكة، لا API: كل ما هنا يُبنى وقت الـ build
+ * داخل ملفات HTML، لذلك يعمل الموقع على GitHub Pages بلا خادم.
+ *
+ * لإضافة صف / مادة / مخبر: عدّل المصفوفات أدناه ثم ارفع التغيير إلى main.
+ */
 
-let seedPromise: Promise<void> | null = null;
+export type Grade = {
+  id: number;
+  slug: string;
+  title: string;
+  ordinal: string;
+  number: number;
+  sortOrder: number;
+};
 
-/** تهيئة أولية لمرة واحدة: الصفوف والمواد وبطاقات المخابر الفارغة (تصميم فقط). */
-async function runSeed() {
-  const [{ count }] = await db
-    .select({ count: sql<number>`count(*)::int` })
-    .from(grades);
-  if (count > 0) return;
+export type Subject = {
+  id: number;
+  gradeId: number;
+  slug: string;
+  title: string;
+  description: string;
+  sortOrder: number;
+};
 
-  const insertedGrades = await db
-    .insert(grades)
-    .values(GRADE_SEED.map((g, i) => ({ ...g, sortOrder: i })))
-    .onConflictDoNothing()
-    .returning();
+export type LabStatus = "ready" | "soon";
 
-  for (const g of insertedGrades) {
-    const insertedSubjects = await db
-      .insert(subjects)
-      .values(
-        SUBJECT_SEED.map((s, i) => ({ ...s, gradeId: g.id, sortOrder: i })),
-      )
-      .onConflictDoNothing()
-      .returning();
+export type Lab = {
+  id: number;
+  subjectId: number;
+  slug: string;
+  title: string;
+  description: string;
+  status: LabStatus;
+  sortOrder: number;
+};
 
-    for (const s of insertedSubjects) {
-      await db
-        .insert(labs)
-        .values(
-          LAB_PLACEHOLDERS.map((l, i) => ({
-            ...l,
-            subjectId: s.id,
-            status: "soon",
-            description: "قيد الإعداد — سيُضاف المخبر قريباً.",
-            sortOrder: i,
-          })),
-        )
-        .onConflictDoNothing();
-    }
-  }
+export type SubjectWithCounts = Subject & {
+  readyCount: number;
+  totalCount: number;
+};
+
+/* ------------------------------------------------------------------ */
+/* 1) الصفوف                                                          */
+/* ------------------------------------------------------------------ */
+
+const GRADE_SEED = [
+  { slug: "grade-7", title: "الصف السابع", ordinal: "السابع", number: 7 },
+  { slug: "grade-8", title: "الصف الثامن", ordinal: "الثامن", number: 8 },
+  { slug: "grade-9", title: "الصف التاسع", ordinal: "التاسع", number: 9 },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* 2) المواد المتاحة في كل صف                                          */
+/* ------------------------------------------------------------------ */
+
+const SUBJECT_SEED = [
+  {
+    slug: "physics",
+    title: "الفيزياء",
+    description: "حركة، قوى، طاقة وكهرباء... تجارب تراها بعينك وتلمسها بيدك.",
+  },
+  {
+    slug: "chemistry",
+    title: "الكيمياء",
+    description: "مواد، تفاعلات ومحاليل... اكتشف كيف يتغيّر العالم من حولك.",
+  },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* 3) المخابر المتاحة في كل مادة                                       */
+/*    status: "ready" = يفتح ويُعرض،  "soon" = بطاقة «قريباً»           */
+/* ------------------------------------------------------------------ */
+
+const LAB_SEED: {
+  slug: string;
+  title: string;
+  description: string;
+  status: LabStatus;
+}[] = [
+  {
+    slug: "lesson-1",
+    title: "مخبر الدرس الأول",
+    description: "قيد الإعداد — سيُضاف المخبر قريباً.",
+    status: "soon",
+  },
+  {
+    slug: "lesson-2",
+    title: "مخبر الدرس الثاني",
+    description: "قيد الإعداد — سيُضاف المخبر قريباً.",
+    status: "soon",
+  },
+  {
+    slug: "lesson-3",
+    title: "مخبر الدرس الثالث",
+    description: "قيد الإعداد — سيُضاف المخبر قريباً.",
+    status: "soon",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* بناء الفهرس الثابت (بمعرّفات ثابتة لا تتغيّر بين عمليات البناء)      */
+/* ------------------------------------------------------------------ */
+
+const GRADES: Grade[] = GRADE_SEED.map((g, i) => ({
+  ...g,
+  id: i + 1,
+  sortOrder: i,
+}));
+
+const SUBJECTS: Subject[] = GRADES.flatMap((grade) =>
+  SUBJECT_SEED.map((s, i) => ({
+    ...s,
+    id: grade.id * 100 + i + 1,
+    gradeId: grade.id,
+    sortOrder: i,
+  })),
+);
+
+const LABS: Lab[] = SUBJECTS.flatMap((subject) =>
+  LAB_SEED.map((l, i) => ({
+    ...l,
+    id: subject.id * 100 + i + 1,
+    subjectId: subject.id,
+    sortOrder: i,
+  })),
+);
+
+/* ------------------------------------------------------------------ */
+/* قراءة المحتوى                                                      */
+/* ------------------------------------------------------------------ */
+
+export function getGrades(): Grade[] {
+  return [...GRADES].sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
-export function ensureSeed() {
-  if (!seedPromise) {
-    seedPromise = runSeed().catch((err) => {
-      seedPromise = null;
-      throw err;
-    });
-  }
-  return seedPromise;
+export function getGrade(gradeSlug: string): Grade | undefined {
+  return GRADES.find((g) => g.slug === gradeSlug);
 }
 
-export async function getGrades() {
-  await ensureSeed();
-  return db.select().from(grades).orderBy(asc(grades.sortOrder));
-}
-
-export async function getGradeWithSubjects(gradeSlug: string) {
-  await ensureSeed();
-  const [grade] = await db
-    .select()
-    .from(grades)
-    .where(eq(grades.slug, gradeSlug))
-    .limit(1);
+export function getGradeWithSubjects(
+  gradeSlug: string,
+): { grade: Grade; subjects: SubjectWithCounts[] } | null {
+  const grade = getGrade(gradeSlug);
   if (!grade) return null;
 
-  const rows = await db
-    .select({
-      id: subjects.id,
-      slug: subjects.slug,
-      title: subjects.title,
-      description: subjects.description,
-      readyCount: sql<number>`(select count(*)::int from ${labs} where ${labs.subjectId} = ${subjects.id} and ${labs.status} = 'ready')`,
-      totalCount: sql<number>`(select count(*)::int from ${labs} where ${labs.subjectId} = ${subjects.id})`,
-    })
-    .from(subjects)
-    .where(eq(subjects.gradeId, grade.id))
-    .orderBy(asc(subjects.sortOrder));
+  const subjects = SUBJECTS.filter((s) => s.gradeId === grade.id)
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((s) => {
+      const list = LABS.filter((l) => l.subjectId === s.id);
+      return {
+        ...s,
+        totalCount: list.length,
+        readyCount: list.filter((l) => l.status === "ready").length,
+      };
+    });
 
-  return { grade, subjects: rows };
+  return { grade, subjects };
 }
 
-export async function getSubjectWithLabs(
+export function getSubjectWithLabs(
   gradeSlug: string,
   subjectSlug: string,
-) {
-  await ensureSeed();
-  const [grade] = await db
-    .select()
-    .from(grades)
-    .where(eq(grades.slug, gradeSlug))
-    .limit(1);
+): { grade: Grade; subject: Subject; labs: Lab[] } | null {
+  const grade = getGrade(gradeSlug);
   if (!grade) return null;
 
-  const [subject] = await db
-    .select()
-    .from(subjects)
-    .where(and(eq(subjects.gradeId, grade.id), eq(subjects.slug, subjectSlug)))
-    .limit(1);
+  const subject = SUBJECTS.find(
+    (s) => s.gradeId === grade.id && s.slug === subjectSlug,
+  );
   if (!subject) return null;
 
-  const labList = await db
-    .select()
-    .from(labs)
-    .where(eq(labs.subjectId, subject.id))
-    .orderBy(asc(labs.sortOrder), asc(labs.id));
+  const labs = LABS.filter((l) => l.subjectId === subject.id).sort(
+    (a, b) => a.sortOrder - b.sortOrder || a.id - b.id,
+  );
 
-  return { grade, subject, labs: labList };
+  return { grade, subject, labs };
 }
 
-export async function getLab(
-  gradeSlug: string,
-  subjectSlug: string,
-  labSlug: string,
-) {
-  const data = await getSubjectWithLabs(gradeSlug, subjectSlug);
+export function getLab(gradeSlug: string, subjectSlug: string, labSlug: string) {
+  const data = getSubjectWithLabs(gradeSlug, subjectSlug);
   if (!data) return null;
+
   const lab = data.labs.find((l) => l.slug === labSlug);
   if (!lab) return null;
+
   return { ...data, lab };
+}
+
+/* ------------------------------------------------------------------ */
+/* مسارات البناء الثابت (generateStaticParams)                         */
+/* ------------------------------------------------------------------ */
+
+export function getAllGradeParams() {
+  return GRADES.map((g) => ({ grade: g.slug }));
+}
+
+export function getAllSubjectParams() {
+  return SUBJECTS.map((s) => ({
+    grade: GRADES.find((g) => g.id === s.gradeId)!.slug,
+    subject: s.slug,
+  }));
+}
+
+export function getAllLabParams() {
+  return LABS.map((l) => {
+    const subject = SUBJECTS.find((s) => s.id === l.subjectId)!;
+    const grade = GRADES.find((g) => g.id === subject.gradeId)!;
+    return { grade: grade.slug, subject: subject.slug, lab: l.slug };
+  });
 }

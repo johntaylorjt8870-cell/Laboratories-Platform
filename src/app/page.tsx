@@ -3,8 +3,6 @@ import { GradeCard } from "@/components/Cards";
 import { Tex } from "@/components/Tex";
 import { getGrades } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
-
 const FEATURES = [
   {
     title: "مخابر تفاعلية وحركية",
@@ -26,8 +24,8 @@ const FEATURES = [
   },
 ];
 
-export default async function HomePage() {
-  const grades = await getGrades();
+export default function HomePage() {
+  const grades = getGrades();
 
   return (
     <main>

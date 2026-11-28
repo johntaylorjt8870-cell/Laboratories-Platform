@@ -1,0 +1,88 @@
+name: Deploy to GitHub Pages
+
+# يبني الموقع كملفات ثابتة (next export) وينشره على GitHub Pages.
+# الرابط بعد النشر: https://johntaylorjt8870-cell.github.io/Laboratories-Platform/
+#
+# • على كل دفع إلى main  → بناء + نشر
+# • على كل Pull Request  → بناء وتحقّق فقط (بدون نشر)
+# • يدوياً من تبويب Actions → Run workflow
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+# صلاحيات النشر على Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# نشر واحد في كل وقت، ولا نُلغي نشراً جارياً
+concurrency:
+  group: github-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # اسم المستودع — يحدّد مسار الموقع على GitHub Pages
+  NEXT_PUBLIC_BASE_PATH: /Laboratories-Platform
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  build:
+    name: Build static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build (static export → out/)
+        run: npm run build
+
+      # GitHub Pages لا يحتاج Jekyll، ومنعه يضمن رفع مجلد _next كما هو
+      - name: Disable Jekyll
+        run: touch out/.nojekyll
+
+      - name: Show build output
+        run: |
+          echo "Generated pages:"
+          find out -maxdepth 3 -name "index.html" | sort
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
