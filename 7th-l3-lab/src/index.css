@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, sans-serif;
+
+  --color-leaf-50: #f3f8f2;
+  --color-leaf-100: #e3efe0;
+  --color-leaf-200: #c7dfc2;
+  --color-leaf-300: #9fc698;
+  --color-leaf-400: #72a96b;
+  --color-leaf-500: #4e8a50;
+  --color-leaf-600: #3b6f40;
+  --color-leaf-700: #2f5837;
+  --color-leaf-800: #27452d;
+  --color-leaf-900: #1b3120;
+
+  --color-sand-50: #fbf8f0;
+  --color-sand-100: #f5eedb;
+  --color-sand-200: #ebdfbd;
+  --color-sand-400: #cdb878;
+
+  --color-f1: #2f7fb0;
+  --color-f2: #d98324;
+  --color-res: #8a4fa0;
+  --color-rose: #c9566b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: #1f2f24;
+  background-color: #f1f6ef;
+  background-image:
+    radial-gradient(1200px 500px at 90% -10%, rgba(114, 169, 107, 0.22), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(205, 184, 120, 0.18), transparent 60%),
+    radial-gradient(rgba(47, 88, 55, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+  background-attachment: fixed;
+  line-height: 1.85;
+}
+
+/* ===== Math: always LTR, isolated from the RTL flow ===== */
+.math {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-align: left;
+}
+.math-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: block;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+.math .katex,
+.math-block .katex {
+  font-size: 1.12em;
+}
+.math-block .katex-display {
+  margin: 0;
+}
+.katex {
+  direction: ltr;
+}
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Range inputs must grow left → right even inside RTL pages */
+input[type="range"].force-range {
+  direction: ltr;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--rc, #4e8a50) 0%,
+    var(--rc, #4e8a50) var(--pct, 50%),
+    #d6e4d2 var(--pct, 50%),
+    #d6e4d2 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].force-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid var(--rc, #4e8a50);
+  box-shadow: 0 2px 8px rgba(27, 49, 32, 0.3);
+  transition: transform 0.15s;
+}
+input[type="range"].force-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].force-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid var(--rc, #4e8a50);
+  box-shadow: 0 2px 8px rgba(27, 49, 32, 0.3);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hide-scroll {
+  scrollbar-width: none;
+}
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.floaty {
+  animation: floaty 4s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #25d366;
+  animation: pulseRing 2s ease-out infinite;
+  z-index: -1;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop-in {
+  animation: popIn 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+@keyframes fadeUp {
+  0% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+.dash-flow {
+  animation: dash 1.2s linear infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+.shake {
+  animation: shake 0.25s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .pulse-ring::before, .dash-flow, .shake { animation: none; }
+}
