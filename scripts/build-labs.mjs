@@ -18,6 +18,7 @@ import { spawnSync } from "node:child_process";
 const LABS = [
   // نحتفظ بالاسم الأصلي كما رُفع: 7th-l3-lab
   "7th-l3-lab",
+  "8th-U2-L3-lab",
 ];
 
 function run(cmd, args, cwd) {

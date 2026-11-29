@@ -38,6 +38,7 @@
   ],
   "exclude": [
     "node_modules",
-    "7th-l3-lab"
+    "7th-l3-lab",
+    "8th-U2-L3-lab"
   ]
 }

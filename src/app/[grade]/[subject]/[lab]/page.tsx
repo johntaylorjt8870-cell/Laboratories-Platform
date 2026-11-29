@@ -27,6 +27,7 @@ const LAB_EMBED_MAP: Record<string, string> = {
   // المفتاح: grade|subject|lab → مسار ملف الـ HTML المبني داخل public/labs
   // نحتفظ باسم المجلد الأصلي 7th-l3-lab كما هو بدون إعادة تسمية
   "grade-7|physics|lesson-3": "/labs/7th-l3-lab/index.html",
+  "grade-8|physics|unit-2-lesson-2": "/labs/8th-U2-L3-lab/index.html",
 };
 
 function LabEmbed({ grade, subject, lab }: { grade: string; subject: string; lab: string }) {
