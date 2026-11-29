@@ -33,6 +33,7 @@ export default async function SubjectPage({
   if (!data) notFound();
   const { grade, subject, labs } = data;
   const isPhysics = subject.slug === "physics";
+  const units = Array.from(new Set(labs.map((lab) => lab.unit))).sort((a, b) => a - b);
 
   return (
     <main className="pb-4">
@@ -65,17 +66,27 @@ export default async function SubjectPage({
             لا توجد مخابر بعد — ستظهر هنا فور إضافتها.
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {labs.map((lab, i) => (
-              <div key={lab.id} className="anim-fade-up" style={{ animationDelay: `${i * 0.1}s` }}>
-                <LabCard
-                  href={`/${grade.slug}/${subject.slug}/${lab.slug}`}
-                  lab={lab}
-                  index={i}
-                  subjectSlug={subject.slug}
-                />
-              </div>
-            ))}
+          <div className="space-y-10">
+            {units.map((unit) => {
+              const unitLabs = labs.filter((lab) => lab.unit === unit);
+              return (
+                <section key={unit} aria-labelledby={`unit-${unit}`}>
+                  <h2 id={`unit-${unit}`} className="mb-5 text-2xl font-bold text-emerald-950">الوحدة {unit}</h2>
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {unitLabs.map((lab, i) => (
+                      <div key={lab.id} className="anim-fade-up" style={{ animationDelay: `${i * 0.1}s` }}>
+                        <LabCard
+                          href={`/${grade.slug}/${subject.slug}/${lab.slug}`}
+                          lab={lab}
+                          index={i}
+                          subjectSlug={subject.slug}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
           </div>
         )}
       </section>

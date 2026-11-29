@@ -35,6 +35,7 @@ export type Lab = {
   description: string;
   status: LabStatus;
   sortOrder: number;
+  unit: number;
 };
 
 export type SubjectWithCounts = Subject & {
@@ -125,6 +126,7 @@ const LABS: Lab[] = SUBJECTS.flatMap((subject) =>
     id: subject.id * 100 + i + 1,
     subjectId: subject.id,
     sortOrder: i,
+    unit: 1,
   })),
 );
 
@@ -141,6 +143,22 @@ for (const lab of LABS) {
     lab.status = "ready";
   }
 }
+
+// مخبر الصف الثامن — الفيزياء — الوحدة الثانية، الدرس الثاني.
+// نضيفه كمدخل مستقل حتى لا تختلط أرقام الدروس بين الوحدات.
+const grade8Physics = SUBJECTS.find((s) =>
+  s.gradeId === GRADES.find((g) => g.slug === "grade-8")!.id && s.slug === "physics",
+)!;
+LABS.push({
+  id: grade8Physics.id * 100 + 1002,
+  subjectId: grade8Physics.id,
+  slug: "unit-2-lesson-2",
+  title: "مخبر الدرس الثاني — الوحدة الثانية",
+  description: "مخبر تفاعلي حول الكهرباء الساكنة والشحنات الكهربائية وطرق التكهرب وقانون كولوم والبرق.",
+  status: "ready",
+  sortOrder: 3,
+  unit: 2,
+});
 
 /* ------------------------------------------------------------------ */
 /* قراءة المحتوى                                                      */
