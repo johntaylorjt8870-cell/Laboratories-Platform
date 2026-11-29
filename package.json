@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:labs": "node scripts/build-labs.mjs",
     "preview": "node scripts/preview.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"

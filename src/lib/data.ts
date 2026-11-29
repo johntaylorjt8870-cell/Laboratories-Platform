@@ -128,6 +128,20 @@ const LABS: Lab[] = SUBJECTS.flatMap((subject) =>
   })),
 );
 
+// تفعيل مختبر الصف السابع فيزياء — الدرس الثالث (القوى على حامل واحد)
+// يبقى مجلد المخبر كما هو: 7th-l3-lab بدون إعادة تسمية أو تعديل لمحتواه.
+// مصدر الـ iframe في صفحة المخبر يشير إلى /labs/7th-l3-lab/index.html
+for (const lab of LABS) {
+  const subject = SUBJECTS.find((s) => s.id === lab.subjectId)!;
+  const grade = GRADES.find((g) => g.id === subject.gradeId)!;
+  if (grade.slug === "grade-7" && subject.slug === "physics" && lab.slug === "lesson-3") {
+    lab.title = "القوى على حامل واحد";
+    lab.description =
+      "مختبر تفاعلي: محصّلة قوتين على خط واحد، التوازن، الفعل وردّ الفعل والجمع الجبري — جرّب وشاهد بنفسك.";
+    lab.status = "ready";
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* قراءة المحتوى                                                      */
 /* ------------------------------------------------------------------ */
