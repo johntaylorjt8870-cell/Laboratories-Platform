@@ -9,6 +9,11 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
+# labs — مبنيّة من مجلدات مستقلة (Vite) أثناء الـ build، لا تُحفظ في المستودع
+7th-l3-lab/dist/
+7th-l3-lab/node_modules/
+public/labs/
+
 # env
 .env
 .env*.local
