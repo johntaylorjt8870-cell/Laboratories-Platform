@@ -7,9 +7,15 @@ import "@fontsource/ibm-plex-sans-arabic/600.css";
 import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "katex/dist/katex.min.css";
 import "./globals.css";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 
+/**
+ * التخطيط الجذري: <html> و<body> فقط — بلا رأس ولا تذييل.
+ *
+ * السبب: صفحتان مختلفتا الشكل تماماً تعيشان في موقع واحد:
+ *   • (platform) — صفحات المنصة (رئيسية / صف / مادة) بالرأس والتذييل.
+ *   • (lab)      — المخبر نفسه بملء الشاشة (Full Page) بشريط علوي فيه زر العودة.
+ * لو وضعنا الرأس هنا لظهر فوق كل مخبر وأكل جزءاً من الشاشة.
+ */
 export const metadata: Metadata = {
   title: "مخبرنا التفاعلي | فيزياء وكيمياء",
   description:
@@ -19,11 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
-      <body className="min-h-screen font-sans antialiased">
-        <SiteHeader />
-        <div className="relative">{children}</div>
-        <SiteFooter />
-      </body>
+      <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
 }

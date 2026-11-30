@@ -4,7 +4,9 @@
  * لا قاعدة بيانات، لا طلبات شبكة، لا API: كل ما هنا يُبنى وقت الـ build
  * داخل ملفات HTML، لذلك يعمل الموقع على GitHub Pages بلا خادم.
  *
- * لإضافة صف / مادة / مخبر: عدّل المصفوفات أدناه ثم ارفع التغيير إلى main.
+ * لإضافة صف / مادة: عدّل المصفوفات أدناه ثم ارفع التغيير إلى main.
+ * لإضافة مخبر: ضَع مجلد المخبر في جذر المستودع، ثم أضفه إلى READY_LABS
+ * (أو EXTRA_LABS) مع اسم المجلد — يُبنى ويُعرض بملء الشاشة تلقائياً.
  */
 
 export type Grade = {
@@ -36,6 +38,11 @@ export type Lab = {
   status: LabStatus;
   sortOrder: number;
   unit: number;
+  /**
+   * اسم مجلد المخبر المبني داخل public/labs/ (مثل "7th-l3-lab").
+   * null = المخبر غير جاهز بعد، فتُعرض بطاقة «قريباً» بدل المسرح.
+   */
+  folder: string | null;
 };
 
 export type SubjectWithCounts = Subject & {
@@ -127,27 +134,39 @@ const LABS: Lab[] = SUBJECTS.flatMap((subject) =>
     subjectId: subject.id,
     sortOrder: i,
     unit: 1,
+    folder: null,
   })),
 );
 
-// المخابر المفعّلة: مفتاح «الصف|المادة|الدرس» → بيانات البطاقة.
-// مجلدات المخابر تبقى كما رُفعت بدون إعادة تسمية أو تعديل لمحتواها،
-// ومصدر الـ iframe في صفحة المخبر يشير إلى /labs/<اسم المجلد>/index.html
+/* ------------------------------------------------------------------ */
+/* 4) المخابر الجاهزة — السجلّ الوحيد للمخابر في المنصة                 */
+/*                                                                    */
+/*    المفتاح: «الصف|المادة|الدرس»                                     */
+/*    folder: اسم مجلد المخبر في جذر المستودع (يُبنى بـ Vite إلى ملف   */
+/*            واحد public/labs/<folder>/index.html ثم يُعرض بملء       */
+/*            الشاشة في صفحة المخبر).                                  */
+/*                                                                    */
+/*    ➕ لإضافة مخبر جديد: ضَع مجلده في جذر المستودع وأضف سطراً هنا.     */
+/*       لا حاجة لتعديل أي ملف عرض — صفحة المخبر تقرأ هذا السجلّ فقط.   */
+/* ------------------------------------------------------------------ */
+
 const READY_LABS: Record<
   string,
-  { title: string; description: string }
+  { title: string; description: string; folder: string }
 > = {
-  // الصف السابع — الفيزياء — الدرس الثالث (7th-l3-lab)
+  // الصف السابع — الفيزياء — الدرس الثالث
   "grade-7|physics|lesson-3": {
     title: "القوى على حامل واحد",
     description:
       "مختبر تفاعلي: محصّلة قوتين على خط واحد، التوازن، الفعل وردّ الفعل والجمع الجبري — جرّب وشاهد بنفسك.",
+    folder: "7th-l3-lab",
   },
-  // الصف الثامن — الكيمياء — الوحدة الأولى، الدرس الأول (8th-Chem-U1-L1-Lab)
+  // الصف الثامن — الكيمياء — الوحدة الأولى، الدرس الأول
   "grade-8|chemistry|lesson-1": {
     title: "الذرّة والعنصر",
     description:
       "مختبر تفاعلي: الإلكترون وطومسون، تجربة رذرفورد، نموذج بور، السويات الرئيسية والتوزيع الإلكتروني، العدد الذري والعنصر، قاعدة الثمانية والأيونات، تمثيل لويس والنظائر — مع اختبار شامل.",
+    folder: "8th-Chem-U1-L1-Lab",
   },
 };
 
@@ -159,24 +178,53 @@ for (const lab of LABS) {
     lab.title = ready.title;
     lab.description = ready.description;
     lab.status = "ready";
+    lab.folder = ready.folder;
   }
 }
 
-// مخبر الصف الثامن — الفيزياء — الوحدة الثانية، الدرس الثاني.
-// نضيفه كمدخل مستقل حتى لا تختلط أرقام الدروس بين الوحدات.
-const grade8Physics = SUBJECTS.find((s) =>
-  s.gradeId === GRADES.find((g) => g.slug === "grade-8")!.id && s.slug === "physics",
-)!;
-LABS.push({
-  id: grade8Physics.id * 100 + 1002,
-  subjectId: grade8Physics.id,
-  slug: "unit-2-lesson-2",
-  title: "مخبر الدرس الثاني — الوحدة الثانية",
-  description: "مخبر تفاعلي حول الكهرباء الساكنة والشحنات الكهربائية وطرق التكهرب وقانون كولوم والبرق.",
-  status: "ready",
-  sortOrder: 3,
-  unit: 2,
-});
+// مخابر تُضاف خارج تسلسل «الدرس 1/2/3» (وحدة أخرى مثلاً) تُسجَّل هنا
+// بنفس الشكل — نفس السجلّ، نفس طريقة العرض بملء الشاشة.
+const EXTRA_LABS: {
+  gradeSlug: string;
+  subjectSlug: string;
+  slug: string;
+  title: string;
+  description: string;
+  unit: number;
+  sortOrder: number;
+  folder: string;
+}[] = [
+  {
+    // الصف الثامن — الفيزياء — الوحدة الثانية، الدرس الثاني
+    gradeSlug: "grade-8",
+    subjectSlug: "physics",
+    slug: "unit-2-lesson-2",
+    title: "مخبر الدرس الثاني — الوحدة الثانية",
+    description:
+      "مخبر تفاعلي حول الكهرباء الساكنة والشحنات الكهربائية وطرق التكهرب وقانون كولوم والبرق.",
+    unit: 2,
+    sortOrder: 3,
+    folder: "8th-U2-L3-lab",
+  },
+];
+
+for (const extra of EXTRA_LABS) {
+  const grade = GRADES.find((g) => g.slug === extra.gradeSlug)!;
+  const subject = SUBJECTS.find(
+    (s) => s.gradeId === grade.id && s.slug === extra.subjectSlug,
+  )!;
+  LABS.push({
+    id: subject.id * 100 + 1000 + extra.sortOrder,
+    subjectId: subject.id,
+    slug: extra.slug,
+    title: extra.title,
+    description: extra.description,
+    status: "ready",
+    sortOrder: extra.sortOrder,
+    unit: extra.unit,
+    folder: extra.folder,
+  });
+}
 
 /* ------------------------------------------------------------------ */
 /* قراءة المحتوى                                                      */
@@ -237,6 +285,23 @@ export function getLab(gradeSlug: string, subjectSlug: string, labSlug: string) 
   if (!lab) return null;
 
   return { ...data, lab };
+}
+
+/**
+ * رابط ملف المخبر المبني، جاهزاً للاستعمال في <iframe>.
+ *
+ * يبني المخابرَ الأمرُ: npm run build:labs
+ * فينتج عن كل مجلد مخبر ملفٌ واحد public/labs/<folder>/index.html،
+ * وينسخه next build إلى out/. هنا نضيف basePath الخاص بـ GitHub Pages.
+ *
+ * يُرجع null للمخبر غير الجاهز (بطاقة «قريباً»).
+ */
+export function getLabAssetPath(
+  lab: Pick<Lab, "status" | "folder">,
+): string | null {
+  if (lab.status !== "ready" || !lab.folder) return null;
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
+  return `${basePath}/labs/${lab.folder}/index.html`;
 }
 
 /* ------------------------------------------------------------------ */
