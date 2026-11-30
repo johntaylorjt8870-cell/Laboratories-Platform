@@ -1,0 +1,295 @@
+@import "tailwindcss";
+@import "./styles/katex-lite.css";
+
+/* ---------- IBM Plex Sans Arabic (woff2 فقط) ---------- */
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+0102-0103;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+0102-0103;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+0102-0103;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+0102-0103;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --color-g-50: #f4f9f5;
+  --color-g-100: #e6f1e9;
+  --color-g-200: #cde3d3;
+  --color-g-300: #a7cdb3;
+  --color-g-400: #77b08a;
+  --color-g-500: #4d9468;
+  --color-g-600: #3a7853;
+  --color-g-700: #2e5f43;
+  --color-g-800: #264c37;
+  --color-g-900: #1d3b2b;
+  --color-g-950: #10241a;
+  --color-sand-50: #fbf7ea;
+  --color-sand-100: #f5ecd0;
+  --color-sand-200: #ecdca4;
+  --color-sand-400: #dcba58;
+  --color-sand-600: #a98625;
+  --color-cat: #d4812c;
+  --color-an: #357e9e;
+  --color-elec: #f0b429;
+  --color-bad: #c75a4b;
+  --color-ok: #2f8f5b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  color: #1d3b2b;
+  background:
+    radial-gradient(1200px 600px at 100% -10%, #e1f0e5 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, #f3ecd2 0%, transparent 55%),
+    #f6faf6;
+  background-attachment: fixed;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- KaTeX: عزل الاتجاه LTR دائماً ---------- */
+.tex {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  white-space: nowrap;
+  text-align: left;
+}
+.tex-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: block;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+.tex .katex,
+.tex-block .katex {
+  font-size: 1.08em;
+}
+.tex-block .katex {
+  font-size: 1.25em;
+}
+.katex-html {
+  white-space: nowrap;
+}
+.kx {
+  font-family: KaTeX_Main, "Times New Roman", serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.kxi {
+  font-family: KaTeX_Math, KaTeX_Main, serif;
+  font-style: italic;
+}
+svg text {
+  direction: ltr;
+}
+
+/* ---------- عناصر مشتركة ---------- */
+.card {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(119, 176, 138, 0.35);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 30px -18px rgba(29, 59, 43, 0.35);
+  backdrop-filter: blur(6px);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.8rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
+  cursor: pointer;
+  user-select: none;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: linear-gradient(180deg, #3f8a5f, #2e6f4a);
+  color: white;
+  box-shadow: 0 6px 14px -6px rgba(46, 111, 74, 0.7);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #46966a, #327a52);
+}
+.btn-soft {
+  background: #e6f1e9;
+  color: #264c37;
+  border-color: #cde3d3;
+}
+.btn-soft:hover:not(:disabled) {
+  background: #d8eadd;
+}
+.btn-ghost {
+  background: transparent;
+  color: #2e5f43;
+  border-color: #a7cdb3;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: #eef6f0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pill-on {
+  background: #2e6f4a;
+  color: #fff;
+  border-color: #2e6f4a;
+}
+
+input[type="range"] {
+  accent-color: #3a7853;
+  width: 100%;
+  direction: ltr;
+}
+
+/* شريط التبويبات */
+.tabs-scroll {
+  scrollbar-width: none;
+}
+.tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- حركات ---------- */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  80%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@keyframes glowBulb {
+  0%, 100% { filter: drop-shadow(0 0 8px #ffd54a) drop-shadow(0 0 22px #ffcf33); }
+  50% { filter: drop-shadow(0 0 14px #ffe27a) drop-shadow(0 0 34px #ffcf33); }
+}
+@keyframes drift {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -24; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+.anim-fade-up { animation: fadeUp 0.5s ease both; }
+.anim-pop { animation: popIn 0.4s ease both; }
+.anim-shake { animation: shake 0.35s ease; }
+.anim-blink { animation: blink 1.2s ease-in-out infinite; }
+.bulb-on { animation: glowBulb 1.6s ease-in-out infinite; }
+.flow-dash { animation: drift 0.8s linear infinite; }
+
+.wa-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #25d366;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+.grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #fff 0%, #f5ecd0 25%, #fff 50%, #f5ecd0 75%, #fff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
