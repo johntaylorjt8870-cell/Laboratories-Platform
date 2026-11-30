@@ -12,6 +12,9 @@ next-env.d.ts
 # labs — مبنيّة من مجلدات مستقلة (Vite) أثناء الـ build، لا تُحفظ في المستودع
 7th-l3-lab/dist/
 7th-l3-lab/node_modules/
+8th-U2-L3-lab/dist/
+8th-Chem-U1-L1-Lab/dist/
+8th-Chem-U1-L1-Lab/node_modules/
 public/labs/
 
 # env
