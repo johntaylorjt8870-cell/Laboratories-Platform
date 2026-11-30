@@ -28,6 +28,7 @@ const LAB_EMBED_MAP: Record<string, string> = {
   // نحتفظ باسم المجلد الأصلي 7th-l3-lab كما هو بدون إعادة تسمية
   "grade-7|physics|lesson-3": "/labs/7th-l3-lab/index.html",
   "grade-8|physics|unit-2-lesson-2": "/labs/8th-U2-L3-lab/index.html",
+  "grade-8|chemistry|lesson-1": "/labs/8th-Chem-U1-L1-Lab/index.html",
 };
 
 function LabEmbed({ grade, subject, lab }: { grade: string; subject: string; lab: string }) {

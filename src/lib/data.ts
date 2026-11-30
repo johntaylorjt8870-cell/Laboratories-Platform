@@ -130,16 +130,34 @@ const LABS: Lab[] = SUBJECTS.flatMap((subject) =>
   })),
 );
 
-// تفعيل مختبر الصف السابع فيزياء — الدرس الثالث (القوى على حامل واحد)
-// يبقى مجلد المخبر كما هو: 7th-l3-lab بدون إعادة تسمية أو تعديل لمحتواه.
-// مصدر الـ iframe في صفحة المخبر يشير إلى /labs/7th-l3-lab/index.html
+// المخابر المفعّلة: مفتاح «الصف|المادة|الدرس» → بيانات البطاقة.
+// مجلدات المخابر تبقى كما رُفعت بدون إعادة تسمية أو تعديل لمحتواها،
+// ومصدر الـ iframe في صفحة المخبر يشير إلى /labs/<اسم المجلد>/index.html
+const READY_LABS: Record<
+  string,
+  { title: string; description: string }
+> = {
+  // الصف السابع — الفيزياء — الدرس الثالث (7th-l3-lab)
+  "grade-7|physics|lesson-3": {
+    title: "القوى على حامل واحد",
+    description:
+      "مختبر تفاعلي: محصّلة قوتين على خط واحد، التوازن، الفعل وردّ الفعل والجمع الجبري — جرّب وشاهد بنفسك.",
+  },
+  // الصف الثامن — الكيمياء — الوحدة الأولى، الدرس الأول (8th-Chem-U1-L1-Lab)
+  "grade-8|chemistry|lesson-1": {
+    title: "الذرّة والعنصر",
+    description:
+      "مختبر تفاعلي: الإلكترون وطومسون، تجربة رذرفورد، نموذج بور، السويات الرئيسية والتوزيع الإلكتروني، العدد الذري والعنصر، قاعدة الثمانية والأيونات، تمثيل لويس والنظائر — مع اختبار شامل.",
+  },
+};
+
 for (const lab of LABS) {
   const subject = SUBJECTS.find((s) => s.id === lab.subjectId)!;
   const grade = GRADES.find((g) => g.id === subject.gradeId)!;
-  if (grade.slug === "grade-7" && subject.slug === "physics" && lab.slug === "lesson-3") {
-    lab.title = "القوى على حامل واحد";
-    lab.description =
-      "مختبر تفاعلي: محصّلة قوتين على خط واحد، التوازن، الفعل وردّ الفعل والجمع الجبري — جرّب وشاهد بنفسك.";
+  const ready = READY_LABS[`${grade.slug}|${subject.slug}|${lab.slug}`];
+  if (ready) {
+    lab.title = ready.title;
+    lab.description = ready.description;
     lab.status = "ready";
   }
 }

@@ -39,6 +39,7 @@
   "exclude": [
     "node_modules",
     "7th-l3-lab",
-    "8th-U2-L3-lab"
+    "8th-U2-L3-lab",
+    "8th-Chem-U1-L1-Lab"
   ]
 }
