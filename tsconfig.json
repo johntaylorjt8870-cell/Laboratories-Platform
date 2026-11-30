@@ -29,17 +29,18 @@
       }
     ]
   },
+  // نفحص كود المنصة فقط (src/): مجلدات المخابر مشاريع Vite مستقلة
+  // لكل منها tsconfig خاص، فلا تُضاف أسماؤها هنا — تُستثنى تلقائياً.
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
+    "src/**/*.ts",
+    "src/**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "7th-l3-lab",
-    "8th-U2-L3-lab",
-    "8th-Chem-U1-L1-Lab"
+    "out",
+    "public"
   ]
 }
