@@ -1,0 +1,293 @@
+/* الخطوط (IBM Plex Sans Arabic + KaTeX) وقواعد KaTeX — تُستورد قبل Tailwind */
+@import "./fonts.css";
+@import "./katex-rules.css";
+@import "tailwindcss";
+
+@theme {
+  /* الأرقام والرموز الرياضية بخط KaTeX داخل النص العربي، والباقي IBM Plex Sans Arabic */
+  --font-sans: "KaTeXNum", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-math: "KaTeX_Main", "Times New Roman", serif;
+
+  --color-ink: #14302a;
+  --color-muted: #4d6a60;
+
+  --color-forest-50: #f1f7f3;
+  --color-forest-100: #dfeee5;
+  --color-forest-200: #c0dccb;
+  --color-forest-300: #93c2a6;
+  --color-forest-400: #5fa07e;
+  --color-forest-500: #3f8562;
+  --color-forest-600: #2e6c4e;
+  --color-forest-700: #26573f;
+  --color-forest-800: #204634;
+  --color-forest-900: #1a392b;
+  --color-forest-950: #0d211a;
+
+  --color-sand-50: #fbf8ef;
+  --color-sand-100: #f4ecd4;
+  --color-sand-200: #e9d9a9;
+  --color-sand-300: #dcc17a;
+  --color-sand-400: #cfa94f;
+  --color-sand-500: #b98c33;
+  --color-sand-600: #8f6a22;
+
+  --color-coral-50: #fdf0ed;
+  --color-coral-100: #fadcd5;
+  --color-coral-300: #ee9c8a;
+  --color-coral-500: #d9604a;
+  --color-coral-600: #bb4a36;
+  --color-coral-700: #983b2c;
+
+  --color-lake-50: #eef6f9;
+  --color-lake-100: #d8eaf1;
+  --color-lake-300: #8bbed2;
+  --color-lake-500: #3f8aa8;
+  --color-lake-600: #31718b;
+  --color-lake-700: #285b72;
+
+  --color-mist-100: #e8eef0;
+  --color-mist-300: #b5c4c9;
+  --color-mist-500: #6b7f86;
+  --color-mist-700: #46565c;
+
+  --color-wa: #25d366;
+  --color-wa-dark: #128c7e;
+  --color-wa-deep: #075e54;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-forest-50);
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgba(147, 194, 166, 0.35), transparent 60%),
+    radial-gradient(900px 500px at 0% 20%, rgba(233, 217, 169, 0.28), transparent 60%),
+    radial-gradient(rgba(46, 108, 78, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+  background-attachment: fixed;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-forest-200);
+  color: var(--color-forest-950);
+}
+
+/* ===== ضبط الاتجاهات: الرياضيات دائماً من اليسار إلى اليمين ===== */
+@layer components {
+.math-inline {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    vertical-align: baseline;
+    margin-inline: 0.12em;
+    white-space: nowrap;
+    text-align: left;
+  }
+  .math-block {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: block;
+    text-align: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.15rem;
+  }
+  .math-block .katex-display {
+    margin: 0.2em 0;
+  }
+  /* رقم/قيمة سريعة التحديث (دون إعادة رسم KaTeX) بخط KaTeX نفسه */
+  .kx {
+    font-family: var(--font-math);
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+  }
+  .kx-i {
+    font-family: "KaTeX_Math", "Times New Roman", serif;
+    font-style: italic;
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+  }
+  svg text.kx,
+  svg text.kx-i {
+    display: inline;
+    unicode-bidi: normal;
+  }
+  .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .ltr-run {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+.katex {
+  font-size: 1.12em;
+}
+.math-block .katex {
+  font-size: 1.28em;
+}
+.math-block.sm .katex {
+  font-size: 1.1em;
+}
+
+/* ===== شريط التمرير المخفي ===== */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== منزلقات المختبر (دائماً يسار ← يمين مثل محور الأعداد) ===== */
+input[type="range"].lab-range {
+  -webkit-appearance: none;
+  appearance: none;
+  direction: ltr;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+  --pct: 50%;
+  --c: var(--color-forest-500);
+}
+input[type="range"].lab-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--c) var(--pct), var(--color-forest-100) var(--pct));
+  box-shadow: inset 0 0 0 1px rgba(46, 108, 78, 0.12);
+}
+input[type="range"].lab-range::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-forest-100);
+  box-shadow: inset 0 0 0 1px rgba(46, 108, 78, 0.12);
+}
+input[type="range"].lab-range::-moz-range-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--c);
+}
+input[type="range"].lab-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--c);
+  box-shadow: 0 3px 8px rgba(13, 33, 26, 0.25);
+  transition: transform 0.15s ease;
+}
+input[type="range"].lab-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--c);
+  box-shadow: 0 3px 8px rgba(13, 33, 26, 0.25);
+}
+input[type="range"].lab-range:hover::-webkit-slider-thumb,
+input[type="range"].lab-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+input[type="range"].lab-range:focus-visible {
+  outline: none;
+}
+input[type="range"].lab-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(63, 133, 98, 0.35), 0 3px 8px rgba(13, 33, 26, 0.25);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(63, 133, 98, 0.55);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ===== حركات ===== */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  80%, 100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-1.6px); }
+  75% { transform: translateX(1.6px); }
+}
+@keyframes sheen {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(260%) skewX(-18deg); }
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.anim-rise { animation: rise-in 0.5s ease both; }
+.anim-pop { animation: pop 0.35s ease both; }
+.anim-floaty { animation: floaty 5s ease-in-out infinite; }
+.anim-shake { animation: shake 0.12s linear infinite; }
+.anim-dash { animation: dash-flow 1s linear infinite; }
+.anim-spin-slow { animation: spin-slow 24s linear infinite; }
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-wa);
+  animation: pulse-ring 2.2s ease-out infinite;
+  z-index: -1;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: sheen 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .paper {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+    backdrop-filter: blur(6px);
+  }
+}
