@@ -1,0 +1,402 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  --color-leaf-50: #f3f9f4;
+  --color-leaf-100: #e2f1e5;
+  --color-leaf-200: #c6e3cd;
+  --color-leaf-300: #9dcca8;
+  --color-leaf-400: #6db07f;
+  --color-leaf-500: #4a9462;
+  --color-leaf-600: #3a784e;
+  --color-leaf-700: #2f6141;
+  --color-leaf-800: #274e36;
+  --color-leaf-900: #1c3727;
+  --color-leaf-950: #11241a;
+
+  --color-sand-50: #fbf7ee;
+  --color-sand-100: #f5ecd6;
+  --color-sand-200: #ebd9ae;
+  --color-sand-300: #dfc17f;
+  --color-sand-400: #cfa650;
+  --color-sand-500: #b88a34;
+  --color-sand-700: #7a5a1e;
+
+  --color-pos-50: #eef7fa;
+  --color-pos-100: #d5ebf2;
+  --color-pos-200: #aad6e4;
+  --color-pos-400: #4fa3be;
+  --color-pos-500: #2f86a3;
+  --color-pos-600: #256c85;
+  --color-pos-700: #1f566b;
+
+  --color-neg-50: #fdf1ee;
+  --color-neg-100: #fadcd5;
+  --color-neg-200: #f3b9ac;
+  --color-neg-400: #e0836f;
+  --color-neg-500: #cf6450;
+  --color-neg-600: #b24f3d;
+  --color-neg-700: #8f3f31;
+
+  --color-ink: #1d2d24;
+  --color-muted: #5c7164;
+
+  --shadow-soft: 0 1px 2px rgba(28, 55, 39, 0.05), 0 8px 24px -8px rgba(28, 55, 39, 0.12);
+  --shadow-lift: 0 2px 4px rgba(28, 55, 39, 0.06), 0 18px 40px -12px rgba(28, 55, 39, 0.22);
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  color: var(--color-ink);
+  background-color: #f4f8f3;
+  background-image:
+    radial-gradient(1100px 520px at 85% -8%, rgba(157, 204, 168, 0.35), transparent 60%),
+    radial-gradient(900px 480px at -5% 12%, rgba(223, 193, 127, 0.18), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='194' viewBox='0 0 112 194'%3E%3Cg fill='none' stroke='%232f6141' stroke-opacity='0.055' stroke-width='1.4'%3E%3Cpath d='M56 2l27 15.5v31L56 64 29 48.5v-31z'/%3E%3Cpath d='M0 99l27 15.5v31L0 161v0M112 99l-27 15.5v31L112 161'/%3E%3Cpath d='M56 131l27 15.5v31L56 193 29 177.5v-31z'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
+  line-height: 1.85;
+  font-size: 16.5px;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-leaf-200);
+}
+
+@layer components {
+/* ------------------------------------------------------------------
+   KaTeX — الأرقام والرموز والعبارات الرياضية دائمًا من اليسار لليمين
+   ------------------------------------------------------------------ */
+.tex-inline {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: baseline;
+  line-height: 1.25;
+  max-width: 100%;
+}
+.tex-inline .katex {
+  font-size: 1.1em;
+  text-indent: 0;
+}
+.tex-block {
+  display: block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0.25rem;
+  max-width: 100%;
+}
+.tex-block .katex {
+  font-size: 1.35em;
+}
+.tex-block .katex-display {
+  margin: 0;
+}
+.tex-lg .katex {
+  font-size: 2.1em;
+}
+.tex-xl .katex {
+  font-size: 3em;
+}
+.num {
+  font-family: KaTeX_Main, "Times New Roman", serif;
+  font-size: 1.1em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  line-height: 1.1;
+}
+.ltr-iso {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+svg.diagram {
+  direction: ltr;
+}
+svg.diagram text.ar {
+  direction: rtl;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   مكوّنات عامة
+   ------------------------------------------------------------------ */
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-leaf-100);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(6px);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.85rem;
+  padding: 0.55rem 1.05rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  user-select: none;
+}
+.btn:focus-visible,
+.chip:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-leaf-500) 55%, transparent);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-leaf-600), var(--color-leaf-700));
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(47, 97, 65, 0.6);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -8px rgba(47, 97, 65, 0.65);
+}
+.btn-soft {
+  background: var(--color-leaf-100);
+  color: var(--color-leaf-800);
+  border-color: var(--color-leaf-200);
+}
+.btn-soft:hover:not(:disabled) {
+  background: var(--color-leaf-200);
+}
+.btn-ghost {
+  background: #fff;
+  color: var(--color-leaf-800);
+  border-color: var(--color-leaf-200);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-leaf-50);
+  border-color: var(--color-leaf-300);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-leaf-200);
+  background: #fff;
+  color: var(--color-leaf-800);
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-height: 2.25rem;
+}
+.chip:hover {
+  border-color: var(--color-leaf-400);
+  background: var(--color-leaf-50);
+}
+.chip[aria-pressed="true"],
+.chip.is-on {
+  background: var(--color-leaf-600);
+  border-color: var(--color-leaf-600);
+  color: #fff;
+}
+.chip.is-pos[aria-pressed="true"] {
+  background: var(--color-pos-600);
+  border-color: var(--color-pos-600);
+}
+.chip.is-neg[aria-pressed="true"] {
+  background: var(--color-neg-600);
+  border-color: var(--color-neg-600);
+}
+
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-leaf-300) transparent;
+}
+.scroll-x::-webkit-scrollbar {
+  height: 6px;
+}
+.scroll-x::-webkit-scrollbar-thumb {
+  background: var(--color-leaf-300);
+  border-radius: 999px;
+}
+
+}
+
+/* ------------------------------------------------------------------
+   حركات
+   ------------------------------------------------------------------ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes floaty2 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(6px, -8px);
+  }
+}
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+@keyframes popIn {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.floaty {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+.floaty2 {
+  animation: floaty2 7s ease-in-out infinite;
+}
+.pop-in {
+  animation: popIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.shake {
+  animation: shake 0.45s ease both;
+}
+.spin-slow {
+  animation: spinSlow 38s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.dash-flow {
+  stroke-dasharray: 6 8;
+  animation: dashFlow 1.2s linear infinite;
+}
+.orbit {
+  animation: orbit 14s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.wa-ring {
+  animation: pulseRing 2.2s ease-out infinite;
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #fff 20%, #cfe9d5 40%, #fff 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+.smooth-move {
+  transition: transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
