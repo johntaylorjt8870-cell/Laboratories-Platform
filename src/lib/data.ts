@@ -209,6 +209,18 @@ const EXTRA_LABS: {
   folder: string;
 }[] = [
   {
+    // الصف السابع — الفيزياء — الوحدة الأولى، الدرس الرابع
+    gradeSlug: "grade-7",
+    subjectSlug: "physics",
+    slug: "unit-1-lesson-4",
+    title: "العمل والاستطاعة",
+    description:
+      "مختبر تفاعلي: الجهد والعمل، قانون العمل W = F·d، إشارة العمل، الجول، الاستطاعة والواط والحصان البخاري — مع إثراء وحل مسائل واختبار شامل.",
+    unit: 1,
+    sortOrder: 3,
+    folder: "7th-Phy-U1-L4-Lab",
+  },
+  {
     // الصف الثامن — الفيزياء — الوحدة الثانية، الدرس الثاني
     gradeSlug: "grade-8",
     subjectSlug: "physics",
