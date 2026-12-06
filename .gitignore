@@ -32,3 +32,8 @@ public/labs/
 # misc
 .DS_Store
 *.log
+
+# labs — مبنيّة من مجلدات مستقلة (Vite) أثناء الـ build، لا تُحفظ في المستودع (تكملة)
+8th-U2-L3-lab/node_modules/
+8th-lab-U2-L2/dist/
+8th-lab-U2-L2/node_modules/
