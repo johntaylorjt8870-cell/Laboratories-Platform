@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+/*
+  خط الأرقام والرموز والعبارات الرياضية: KaTeX_Main
+  يُطبَّق تلقائياً على الأرقام والعمليات الحسابية في أي نص عربي عبر unicode-range،
+  بينما تبقى الحروف العربية بخط IBM Plex Sans Arabic.
+*/
+@font-face {
+  font-family: "KTXNum";
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url(../node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff2) format("woff2");
+  unicode-range: U+0030-0039, U+002B, U+003D, U+00D7, U+00F7, U+2212, U+003C, U+003E, U+00B1,
+    U+2264, U+2265, U+2192, U+2190, U+0025, U+00B2, U+00B3;
+}
+@font-face {
+  font-family: "KTXNum";
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(../node_modules/katex/dist/fonts/KaTeX_Main-Bold.woff2) format("woff2");
+  unicode-range: U+0030-0039, U+002B, U+003D, U+00D7, U+00F7, U+2212, U+003C, U+003E, U+00B1,
+    U+2264, U+2265, U+2192, U+2190, U+0025, U+00B2, U+00B3;
+}
+
+@theme {
+  --font-sans: "KTXNum", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-math: "KaTeX_Main", "Times New Roman", serif;
+
+  --color-forest-50: #f1f9f4;
+  --color-forest-100: #def2e7;
+  --color-forest-200: #bfe4d0;
+  --color-forest-300: #93d0b3;
+  --color-forest-400: #5fb78f;
+  --color-forest-500: #36996f;
+  --color-forest-600: #257a58;
+  --color-forest-700: #1d6147;
+  --color-forest-800: #164c38;
+  --color-forest-900: #0f3a2b;
+  --color-forest-950: #082219;
+
+  --color-sage: #c9dccd;
+  --color-moss: #7a9a7e;
+  --color-sand: #f1e8cb;
+  --color-sand-deep: #e2cf98;
+  --color-clay: #d9825b;
+  --color-sky: #6fb6c4;
+  --color-plum: #8c6ad8;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-rise: rise 0.55s ease-out both;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-pulse-ring: pulseRing 2.2s ease-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rise {
+    0% { transform: translateY(14px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+    80%, 100% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-forest-900);
+  line-height: 1.85;
+  background:
+    radial-gradient(1100px 520px at 105% -8%, #d8f0e3 0%, transparent 60%),
+    radial-gradient(900px 480px at -8% 8%, #eaf3d8 0%, transparent 55%),
+    radial-gradient(800px 600px at 50% 120%, #d9ece0 0%, transparent 60%),
+    #f4f8f3;
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-forest-200);
+  color: var(--color-forest-950);
+}
+
+/* ---------- KaTeX: دائماً من اليسار إلى اليمين ---------- */
+.m-inline {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.m-block {
+  display: block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.25rem 0;
+}
+.katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 1.12em;
+  text-indent: 0;
+}
+.m-big .katex {
+  font-size: 1.5em;
+}
+.m-huge .katex {
+  font-size: 2.1em;
+}
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.num {
+  font-family: var(--font-math);
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ---------- مكوّنات مشتركة ---------- */
+@layer components {
+  .card {
+    @apply rounded-3xl border border-forest-100 bg-white/85 p-5 shadow-[0_10px_30px_-18px_rgba(15,58,43,0.35)] backdrop-blur-sm sm:p-7;
+  }
+  .card-soft {
+    @apply rounded-2xl border border-forest-100 bg-forest-50/70 p-4 sm:p-5;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl border border-forest-200 bg-white px-4 py-2 text-sm font-semibold text-forest-800 shadow-sm transition active:scale-[0.97] hover:border-forest-400 hover:bg-forest-50 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl border border-forest-700 bg-gradient-to-b from-forest-500 to-forest-700 px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_18px_-8px_rgba(29,97,71,0.8)] transition active:scale-[0.97] hover:from-forest-400 hover:to-forest-600 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-warm {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-xl border border-clay/60 bg-gradient-to-b from-[#e9946f] to-clay px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_18px_-8px_rgba(217,130,91,0.9)] transition active:scale-[0.97] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .chip {
+    @apply inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border border-forest-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-forest-800 transition hover:border-forest-400 hover:bg-forest-50;
+  }
+  .chip-on {
+    @apply border-forest-600 bg-forest-600 text-white hover:bg-forest-600 hover:border-forest-600;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-forest-100 px-3 py-1 text-xs font-bold tracking-wide text-forest-700;
+  }
+  .h-section {
+    @apply text-2xl font-bold text-forest-900 sm:text-3xl;
+  }
+  .h-sub {
+    @apply mb-2 mt-1 text-lg font-bold text-forest-800 sm:text-xl;
+  }
+  .prose-ar p {
+    @apply my-2 text-[15.5px] leading-8 text-forest-900/90;
+  }
+}
+
+/* ---------- حركات خاصة بالمختبر ---------- */
+@keyframes jiggle {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(3px, -4px); }
+  40% { transform: translate(-4px, 2px); }
+  60% { transform: translate(2px, 4px); }
+  80% { transform: translate(-3px, -3px); }
+}
+@keyframes bubbleUp {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  15% { opacity: 0.95; }
+  100% { transform: translateY(-90px) scale(1.15); opacity: 0; }
+}
+@keyframes steamUp {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  25% { opacity: 0.55; }
+  100% { transform: translateY(-46px) scaleX(1.6); opacity: 0; }
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(-1deg); }
+  25% { transform: scale(0.96, 1.06) rotate(1.5deg); }
+  50% { transform: scale(1.04, 0.95) rotate(-1.5deg); }
+  75% { transform: scale(0.98, 1.04) rotate(1deg); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+@keyframes alarm {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(14px, -10px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spinY {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes slideIn {
+  from { transform: translateX(-70px); opacity: 0.2; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInH {
+  from { transform: translateX(-70px); opacity: 0.2; }
+  to { transform: translateX(70px); opacity: 1; }
+}
+@keyframes glowUp {
+  from { transform: scale(0.6); fill: #7a3b1d; }
+  to { transform: scale(1.9); fill: #ffd36b; }
+}
+@keyframes popBurst {
+  0% { transform: scale(0); opacity: 0; }
+  30% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+.shake {
+  animation: shake 0.45s ease-in-out;
+}
+.flip-scene {
+  perspective: 900px;
+}
+.flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 1.1, 0.4, 1);
+}
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-forest-300), var(--color-forest-500));
+  outline: none;
+  direction: ltr;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--color-forest-600);
+  box-shadow: 0 4px 10px -2px rgba(15, 58, 43, 0.45);
+  cursor: grab;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--color-forest-600);
+  cursor: grab;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--color-forest-200);
+  border-radius: 99px;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
